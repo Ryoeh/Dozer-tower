@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dozer Tower — Costruisci la tua torre</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Topbar (sidebar stays hidden until opened) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggleBtn" class="icon-btn" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="sidebar">
+        ☰
+      </button>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DT</div>
+        <span class="brand-title">Dozer Tower</span>
+      </div>
+    </div>
+    <button id="topbarThemeBtn" class="btn btn-primary btn-sm" type="button" aria-label="Cambia tema">
+      <span id="topbarThemeIcon" aria-hidden="true">🌙</span>
+      <span id="topbarThemeLabel">Tema Scuro</span>
+    </button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+  <!-- Hidden Slide-Out Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-label="Navigazione principale" aria-hidden="true">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DT</div>
+        <div>
+          <div class="brand-title">Dozer Tower</div>
+          <div class="brand-sub">Edizione Web</div>
+        </div>
+      </div>
+      <button id="sidebarCloseBtn" class="icon-btn" type="button" aria-label="Chiudi menu">
+        ✕
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-label">Sezioni</span>
+      <button class="nav-item active" data-view="home" type="button">
+        <span class="nav-icon" aria-hidden="true">⌂</span>
+        <span>Pagina Principale</span>
+      </button>
+      <button class="nav-item" data-view="ascii" type="button">
+        <span class="nav-icon" aria-hidden="true">▤</span>
+        <span>Versione ASCII</span>
+      </button>
+      <button class="nav-item" data-view="realistic" type="button">
+        <span class="nav-icon" aria-hidden="true">🏢</span>
+        <span>Versione Realistica</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <span class="nav-label">Comandi rapidi</span>
+      <ul class="shortcut-list">
+        <li><kbd>Spazio</kbd><span>Piano default</span></li>
+        <li><kbd>1</kbd>–<kbd>9</kbd><span>Scegli piano</span></li>
+        <li><kbd>Invio</kbd><span>Completa torre</span></li>
+        <li><kbd>⌫</kbd><span>Annulla piano</span></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="themeToggleBtn" class="theme-toggle" type="button">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Tema Scuro</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active" aria-labelledby="hero-heading">
+        <div class="hero-card">
+          <div class="hero-badge">Dal terminale Python al browser</div>
+          <h1 id="hero-heading">Costruisci la tua <span>Dozer Tower</span>, un piano alla volta.</h1>
+          <p class="hero-text">
+            Nata come un semplice script interattivo in Python, Dozer Tower diventa un'esperienza web giocabile in due modalità distinte: il fascino essenziale dell'<strong>ASCII Art</strong> originale oppure una <strong>versione realistica</strong> curata nei dettagli architettonici.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="realistic" type="button">
+              Gioca Versione Realistica
+            </button>
+            <button class="btn btn-secondary" data-goto="ascii" type="button">
+              Gioca Versione ASCII
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>9</strong>
+              <span>Tipi di piano</span>
+            </div>
+            <div class="stat-pill">
+              <strong>Spazio</strong>
+              <span>Costruzione rapida</span>
+            </div>
+            <div class="stat-pill">
+              <strong>2 modalità</strong>
+              <span>ASCII e Realistica</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h2>Il Progetto</h2>
+            <p>
+              L'idea alla base di Dozer Tower è immediata: parti dalle fondamenta e innalza la tua torre scegliendo di volta in volta la struttura di ogni piano. Puoi combinare nove stili diversi usando i tasti da <kbd>1</kbd> a <kbd>9</kbd>, oppure premere la <kbd>Barra Spaziatrice</kbd> per aggiungere rapidamente il piano predefinito.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h2>Due Modi di Giocare</h2>
+            <p>
+              Apri la barra laterale dal menu in alto per passare in qualsiasi momento dalla <strong>Versione ASCII</strong>, fedele allo stile testuale del terminale originale, alla <strong>Versione Realistica</strong>, con facciate curate, mattoni, balconi, giardini pensili e attici.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h2>Controlli e Temi</h2>
+            <p>
+              Personalizza il comportamento della barra spaziatrice scegliendo tra l'alternanza classica <em>1 Normale, 2 Finestrati</em> o uno qualsiasi dei 9 piani disponibili, e passa liberamente dal tema chiaro al tema scuro in base alle tue preferenze.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ASCII GAME VIEW -->
+      <section id="view-ascii" class="view" aria-labelledby="ascii-heading" hidden>
+        <div class="game-header">
+          <div>
+            <span class="mode-tag">Modalità Terminale</span>
+            <h1 id="ascii-heading">Dozer Tower — Versione ASCII</h1>
+          </div>
+          <div class="game-metrics">
+            <div class="metric-box">
+              <span class="metric-label">Piani</span>
+              <strong id="asciiFloorCount">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Stato</span>
+              <strong id="asciiStatus">In costruzione</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-workspace">
+          <div class="controls-panel" data-mode="ascii"></div>
+          <div class="stage-card stage-ascii-card">
+            <div id="asciiFloodOverlay" class="flood-overlay ascii-flood" hidden>
+              <div id="asciiFloodBanner" class="piagnucolozer-banner">
+                <div id="asciiFloodTitle" class="piagnucolozer-title">cos'è questa pioggia</div>
+                <div id="asciiFloodSub" class="piagnucolozer-sub">Qualche goccia inizia a cadere...</div>
+              </div>
+              <div id="asciiTearsLayer" class="tears-layer"></div>
+              <div id="asciiWater" class="flood-water ascii-water">
+                <pre class="ascii-wave">~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~≈~</pre>
+              </div>
+            </div>
+
+            <div class="ascii-viewport">
+              <pre id="asciiTowerOutput" class="ascii-tower" aria-live="polite"></pre>
+            </div>
+            <div id="asciiToast" class="game-toast" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REALISTIC GAME VIEW -->
+      <section id="view-realistic" class="view" aria-labelledby="realistic-heading" hidden>
+        <div class="game-header">
+          <div>
+            <span class="mode-tag">Modalità Architettonica</span>
+            <h1 id="realistic-heading">Dozer Tower — Versione Realistica</h1>
+          </div>
+          <div class="game-metrics">
+            <div class="metric-box">
+              <span class="metric-label">Piani</span>
+              <strong id="realisticFloorCount">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Altezza</span>
+              <strong id="realisticHeight">0 m</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-workspace">
+          <div class="controls-panel" data-mode="realistic"></div>
+          <div class="stage-card stage-realistic-card">
+            <div id="realisticFloodOverlay" class="flood-overlay realistic-flood" hidden>
+              <div id="realisticFloodBanner" class="piagnucolozer-banner">
+                <div id="realisticFloodTitle" class="piagnucolozer-title">cos'è questa pioggia</div>
+                <div id="realisticFloodSub" class="piagnucolozer-sub">Qualche goccia inizia a cadere...</div>
+              </div>
+              <div id="realisticTearsLayer" class="tears-layer"></div>
+              <div id="realisticWater" class="flood-water realistic-water">
+                <div class="water-crest"></div>
+              </div>
+            </div>
+
+            <div class="sky-backdrop">
+              <div class="sky-celestial" aria-hidden="true"></div>
+              <div class="realistic-scroll">
+                <div id="realisticTowerCanvas" class="realistic-tower" aria-live="polite"></div>
+              </div>
+              <div class="ground-strip" aria-hidden="true"></div>
+            </div>
+            <div id="realisticToast" class="game-toast" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fixed AD Popup -->
+  <aside class="ad-popup" aria-label="Spazio pubblicitario">
+    <div class="ad-header">
+      <span class="ad-badge">AD · Sponsor</span>
+      <span class="ad-caption">Clicca per ingrandire</span>
+    </div>
+    <button id="adTriggerBtn" class="ad-trigger" type="button" aria-label="Ingrandisci annuncio Frantoio Angelo Caputi">
+      <div class="ad-frame">
+        <img
+          src="assets/angelo-caputi-ad.png"
+          alt="Frantoio Angelo Caputi - Olio d'oliva a KM0, dai capelli di angelo alla tua tavola"
+          class="ad-image"
+        />
+      </div>
+    </button>
+  </aside>
+
+  <!-- AD Enlarged Modal -->
+  <div id="adModal" class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle" hidden>
+    <div id="adModalBackdrop" class="ad-modal-backdrop"></div>
+    <div class="ad-modal-card">
+      <div class="ad-modal-header">
+        <div>
+          <span class="ad-badge">AD · Sponsor</span>
+          <strong id="adModalTitle" class="ad-modal-title">Frantoio Angelo Caputi · Olio d'oliva a KM0</strong>
+        </div>
+        <button id="adModalCloseBtn" class="btn btn-primary btn-sm" type="button" aria-label="Chiudi annuncio">
+          Chiudi ✕
+        </button>
+      </div>
+      <div class="ad-modal-body">
+        <img
+          src="assets/angelo-caputi-ad.png"
+          alt="Frantoio Angelo Caputi - Olio d'oliva a KM0, dai capelli di angelo alla tua tavola"
+          class="ad-modal-image"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
